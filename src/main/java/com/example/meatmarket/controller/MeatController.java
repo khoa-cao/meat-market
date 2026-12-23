@@ -2,6 +2,8 @@ package com.example.meatmarket.controller;
 
 import com.example.meatmarket.entity.Meat;
 import com.example.meatmarket.service.MeatService;
+import com.example.meatmarket.dto.CreateMeatRequest;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,7 +28,7 @@ public class MeatController {
     }
 
     @PostMapping
-    public Meat createMeat(@RequestBody Meat meat) {
-        return meatService.createMeat(meat);
+    public Meat createMeat(@Valid @RequestBody CreateMeatRequest request) {
+        return meatService.createMeat(request);
     }
 }
