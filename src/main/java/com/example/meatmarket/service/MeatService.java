@@ -1,6 +1,7 @@
 package com.example.meatmarket.service;
 
 import com.example.meatmarket.dto.CreateMeatRequest;
+import com.example.meatmarket.dto.MeatResponse;
 import com.example.meatmarket.entity.Meat;
 import com.example.meatmarket.repository.MeatRepository;
 import org.springframework.stereotype.Service;
@@ -29,5 +30,14 @@ public class MeatService {
         );
 
         return meatRepository.save(meat);
+    }
+
+    public MeatResponse toResponse(Meat meat) {
+        return new MeatResponse(
+                meat.getId(),
+                meat.getName(),
+                meat.getPrice(),
+                meat.getStock()
+        );
     }
 }
